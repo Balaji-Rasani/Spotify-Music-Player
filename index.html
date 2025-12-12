@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Spotify Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="player">
+
+    <!-- Default Cover -->
+    <img id="cover" src="https://images.macrumors.com/t/hi1_a2IdFGRGMsJ0x31SdD_IcRk=/1600x/article-new/2018/05/apple-music-note.jpg" class="cover" />
+
+    <!-- Equalizer Bars -->
+    <div class="equalizer">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Song Info -->
+    <h3 id="title" class="title">Enjoy to Listen the songs 🎶</h3>
+    <p id="vocals" class="Vocals"></p>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="backBtn">⏪ 10s</button>
+      <button id="playBtn">Play ▶️</button>
+      <button id="forwardBtn">10s ⏩</button>
+    </div>
+
+    <!-- PLAYLIST -->
+    <ul class="playlist">
+
+      <li class="song active"
+        data-file="Spirit Of Jersey.mp3"
+        data-title="Spirit Of Jersey"
+        data-vocals="Kaala Bhairava"
+        data-cover="Spirit of Jersey.png">
+        Spirit Of Jersey
+      </li>
+
+      <li class="song"
+        data-file="Toofan.mp3"
+        data-title="Toofan"
+        data-vocals="Ravi Basrur"
+        data-cover="toofan.png">
+        Toofan
+      </li>
+
+      <li class="song"
+        data-file="Veera Dheera.mp3"
+        data-title="Veera dheera"
+        data-vocals="Santhosh Narayanan"
+        data-cover="Veera dheera.png">
+        Veera Dheera
+      </li>
+
+      <li class="song"
+        data-file="Bujji_Theme.mp3"
+        data-title="Theme Of Bujji"
+        data-vocals="Instrumental"
+        data-cover="bujji-theme.png">
+        Theme Of Bujji
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- Default audio source -->
+  <audio id="audio" src="Spirit_Of_Jersey.mp3"></audio>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* ===== Body & Background ===== */
+body {
+  background: radial-gradient(circle at top left, #760808, #1b1b1b 40%, #460503 80%);
+  color: #eee;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Neon glow */
+body::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(29,185,84,0.2), rgba(120,115,245,0.1), transparent 70%);
+  filter: blur(120px);
+  animation: rotateBg 30s linear infinite;
+  z-index: 0;
+}
+
+@keyframes rotateBg {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== Player Card ===== */
+.player {
+  position: relative;
+  z-index: 1;
+
+  width: 350px;
+  height: 620px;
+  padding: 25px;
+
+  border-radius: 30px;
+  background: rgba(45, 4, 14, 0.53);
+  backdrop-filter: blur(20px);
+
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  transition: all 0.3s ease;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.player:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* ===== Cover Image ===== */
+.cover {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto;
+  border: 3px solid rgba(255,255,255,0.2);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.cover.playing {
+  animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== Titles ===== */
+.title {
+  font-size: 22px;
+  margin-top: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 10px #1db954;
+}
+
+.Vocals {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-top: -5px;
+  color: #a0a0a0;
+}
+
+/* ===== Progress Bar ===== */
+.progress-container {
+  width: 100%;
+  height: 12px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  margin: 20px 0;
+  overflow: hidden;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff6ec4, #7873f5, #1db954);
+  border-radius: 20px;
+  transition: width 0.1s linear;
+}
+
+/* ===== Equalizer ===== */
+.equalizer {
+  width: 90px;
+  height: 50px;
+  margin: 10px auto 20px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.equalizer span {
+  width: 12px;
+  height: 6px;
+  background: linear-gradient(to top, #ff6ec4, #7873f5, #1db954);
+  border-radius: 6px;
+  transition: height 0.08s linear;
+}
+
+/* ===== Controls ===== */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.controls button {
+  flex: 1;
+  margin: 0 6px;
+  padding: 12px;
+  background: linear-gradient(135deg, #ff6ec4, #7873f5, #1db954);
+  border: none;
+  border-radius: 20px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.controls button:hover {
+  transform: translateY(-3px);
+}
+
+.controls button:active {
+  transform: translateY(0);
+}
+
+/* ===== Playlist ===== */
+.playlist {
+  flex-grow: 1;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  padding: 10px;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #1db954 rgba(255,255,255,0.1);
+}
+
+.playlist .song {
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 15px;
+  color: #fff;
+}
+
+.playlist .song:hover {
+  background: rgba(29,185,84,0.25);
+  transform: translateX(5px);
+}
+
+.playlist .song.active {
+  background: rgba(29,185,84,0.55);
+  font-weight: bold;
+  transform: translateX(3px);
+}
